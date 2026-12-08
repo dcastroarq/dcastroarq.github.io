@@ -539,7 +539,7 @@ body{padding-top:env(safe-area-inset-top,0px)}
 <script>
 /* Actualización automática y silenciosa: también desde el ícono del inicio. Si hay una tarjeta o formulario abierto, espera a que termine. */
 (function(){
-  const BUILD="20261112120604";
+  const BUILD="20261208123914";
   const go=v=>{ const u=new URL(location.href); u.searchParams.set("v",v); location.replace(u.toString()); };
   const busy=()=>{ const ov=document.getElementById("overlay"); const a=document.activeElement; return (ov&&ov.children.length) || (a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)); };
   let pending=null, last=0;
@@ -1297,10 +1297,8 @@ function projectIssues(p){
     const sentEver = !!pl || (c?.round>0) || (r && (["aprobado","cliente"].includes(r.status) || r.stageAt?.aprobado));
     // 1. Sin enviar al cliente dentro de la revisión máxima del proyecto (4 semanas)
     { const du=aDue(p,a); if(!sentEver && du && daysTo(du)<0) add(now.cat,a.name,`no se envió al cliente antes del ${fmtDate(du)}`); }
-    // 2. Más de 2 semanas en Inicio
-    if(!r && !pl && stageOfArea(p,a)===S.cfg.stages[0]){ const d=daysSince(stageDates(p,a)[S.cfg.stages[0]]); if(d!=null&&d>14) add("Proyectos",a.name,`${d} días en ${S.cfg.stages[0]}`); }
-    // 3. Más de 1 semana en Listo para renders
-    if(!pl && r && r.status==="listo"){ const d0=infoRenders(p,a)?.dates?.[RSTAGES[0][1]]||r.at; const rl=(p.areaRelease||{})[a.id]; const d=daysSince(rl&&(!d0||rl>d0)?rl:d0); if(d!=null&&d>7) add("Renders",a.name,`${d} días en Listo para renders`); }
+    // 2. Sigue en Inicio y le queda una semana o menos para la revisión máxima
+    if(!r && !pl && stageOfArea(p,a)===S.cfg.stages[0]){ const du=aDue(p,a); const d=du?daysTo(du):null; if(d!=null && d>=0 && d<=7) add("Proyectos",a.name,`sigue en ${S.cfg.stages[0]} y la revisión máxima es ${d===0?"hoy":d===1?"mañana":`en ${d} días`} (${fmtDate(du)})`); }
     // 4. Más de 1 semana en Por corregir
     if(c?.round && c.status==="pendiente"){ const d=daysSince(c.at); if(d!=null&&d>7) add("Correcciones",a.name,`${d} días en Por corregir`); }
     // 5. Otras fechas automáticas vencidas

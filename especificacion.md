@@ -108,10 +108,10 @@ Lista · Proyectos · Renders · Correcciones · Planos · Mis tareas · ✦ Pre
   - "En cronograma" cuando no hay nada vencido.
   - "Proyecto atrasado (categoría donde está el área ahora)"; debajo, el nombre de cada área atrasada y sus motivos en líneas separadas (sin repetir el nombre), cuando pasa alguna de estas cosas:
     1. no se envió al cliente antes de la revisión máxima del área (inicio + 4 semanas);
-    2. más de 2 semanas en Inicio;
-    3. más de 1 semana en Listo para renders;
-    4. más de 1 semana en Por corregir;
-    5. cualquier otra fecha automática vencida: revisión máxima de corrección o envío máximo de planos.
+    2. sigue en Inicio y le queda una semana o menos para su revisión máxima (la automática o la que se puso a mano);
+    3. más de 1 semana en Por corregir;
+    4. cualquier otra fecha automática vencida: revisión máxima de corrección o envío máximo de planos.
+  - En Renders no hay atraso por días en una columna: solo cuentan la revisión máxima (automática o manual) y las fechas de corrección.
   - "Terminado" cuando todo está en Enviados a cliente.
 - Una vez enviado al cliente, la fecha de 4 semanas deja de contar; solo cuentan las de corrección y planos.
 
